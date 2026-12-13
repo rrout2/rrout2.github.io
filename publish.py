@@ -18,6 +18,8 @@ def inline(text, marker, replacement):
 page = (source / "index.html").read_text()
 styles = (source / "style.css").read_text()
 script = (source / "sutro.js").read_text()
+icon = b64encode((source / "favicon.svg").read_bytes()).decode("ascii")
+page = inline(page, "favicon.svg", f"data:image/svg+xml;base64,{icon}")
 for image in ("day.png", "night.png"):
     data = b64encode((source / image).read_bytes()).decode("ascii")
     script = inline(script, image, f"data:image/png;base64,{data}")
