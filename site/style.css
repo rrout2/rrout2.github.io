@@ -54,9 +54,72 @@ a:hover, a:focus-visible {
   background: var(--link);
 }
 
-canvas {
+button {
+  appearance: none;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+button:focus-visible { outline: 2px dashed var(--link) }
+h1 button { min-height: 44px }
+h1 span { display: block }
+.destination { color: var(--link) }
+
+@media (prefers-reduced-motion: no-preference) {
+  .destination span { animation: flip .75s infinite }
+  @keyframes flip {
+    0% { transform: perspective(250px) rotateX(-85deg) }
+    20%, 85% { transform: none }
+    100% { transform: perspective(250px) rotateX(85deg) }
+  }
+}
+
+.scene {
+  position: relative;
   margin-top: 6px;
+}
+
+canvas {
+  display: block;
   width: 100%;
   height: auto;
   image-rendering: pixelated;
+}
+
+.scene button {
+  position: absolute;
+  height: 50%;
+  min-width: 44px;
+}
+
+#tower {
+  top: 0;
+  left: 27.5%;
+  width: 18%;
+  transform: translateX(-50%);
+}
+
+#bus {
+  bottom: 0;
+  width: 37.5%;
+  left: clamp(0%, var(--bus-x, 31.25%), 62.5%);
+}
+
+output:not(:empty) {
+  position: absolute;
+  pointer-events: none;
+  bottom: 39%;
+  left: clamp(8ch, calc(var(--bus-x) + 18.75%), 100% - 8ch);
+  transform: translateX(-50%);
+  white-space: nowrap;
+  padding: .2em .5em;
+  background: #212b48;
+  color: #ffcd76;
+  font: bold clamp(12px, 2.5vw, 15px)/1 monospace;
 }

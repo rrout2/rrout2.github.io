@@ -11,7 +11,7 @@
   </head>
   <body>
     <main>
-      <h1>Rishav Rout</h1>
+      <h1><button aria-label="Rishav Rout — cycle Muni destinations"><span>Rishav Rout</span></button></h1>
       <div>
         <p>I’m a software engineer and organizer in San Francisco.</p>
         <p>I care about public transit and safe streets. I’m also an occasionally competent fantasy football manager.</p>
@@ -23,8 +23,13 @@
         <a href="https://www.linkedin.com/in/rishavrout/">LinkedIn</a>
         <a href="resume.pdf">Résumé</a>
       </nav>
-      <canvas width="320" height="104" role="img"
-        aria-label="A red Muni trolleybus passes the hills below Sutro Tower."></canvas>
+      <div class="scene">
+        <canvas width="320" height="104" role="img"
+          aria-label="A red Muni trolleybus passes the hills below Sutro Tower."></canvas>
+        <button id="tower" aria-label="Fog at Sutro Tower" aria-pressed="false"></button>
+        <button id="bus" aria-label="Request a Muni stop"></button>
+        <output></output>
+      </div>
     </main>
   </body>
 </html>
