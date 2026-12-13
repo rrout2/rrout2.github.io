@@ -9,13 +9,16 @@ const tower = document.querySelector('#tower')
 const bus = document.querySelector('#bus')
 const sign = document.querySelector('output')
 const board = document.querySelector('h1 button')
-const destinations = ['38R GEARY', 'F MARKET', '7 HAIGHT', '5 FULTON', 'OUT OF SVC']
+const destinations = [
+  '49 VAN NESS', '14 MISSION', '33 ASHBURY', '48 QUINTARA', '24 DIVISADERO', 'OUT OF SVC',
+]
 
 board.onclick = () => {
   if (board.classList.contains('destination')) return
   const label = board.querySelector('span')
   const name = label.textContent
   let index = 0
+  board.classList.remove('returning')
   board.classList.add('destination')
   label.textContent = destinations[index]
   const cycle = setInterval(() => {
@@ -23,7 +26,7 @@ board.onclick = () => {
     label.textContent = destinations[index] ?? name
     if (index === destinations.length) {
       clearInterval(cycle)
-      board.classList.remove('destination')
+      board.classList.replace('destination', 'returning')
     }
   }, 750)
 }

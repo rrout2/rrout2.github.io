@@ -52,9 +52,12 @@ for (const engine of [chromium, webkit]) {
     const layout = await nav.boundingBox()
     await board.tap()
     await page.clock.runFor(300)
-    assert.equal(await board.innerText(), '38R GEARY')
-    assert.deepEqual(await nav.boundingBox(), layout)
-    await page.clock.runFor(5000)
+    for (const label of ['49 VAN NESS', '14 MISSION', '33 ASHBURY', '48 QUINTARA', '24 DIVISADERO', 'OUT OF SVC']) {
+      assert.equal(await board.innerText(), label)
+      assert.deepEqual(await nav.boundingBox(), layout)
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
+      await page.clock.runFor(750)
+    }
     assert.equal(await board.innerText(), 'Rishav Rout')
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
 

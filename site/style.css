@@ -73,6 +73,11 @@ h1 span { display: block }
 
 @media (prefers-reduced-motion: no-preference) {
   .destination span { animation: flip .75s infinite }
+  .returning span { animation: flip-in .15s }
+  @keyframes flip-in {
+    from { transform: perspective(250px) rotateX(-85deg) }
+    to { transform: none }
+  }
   @keyframes flip {
     0% { transform: perspective(250px) rotateX(-85deg) }
     20%, 85% { transform: none }
